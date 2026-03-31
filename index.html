@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE WARRIOR</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', Arial, sans-serif;
+}
+
+/* 🌌 BACKGROUND */
+body{
+color:white;
+overflow-x:hidden;
+transition:0.5s;
+background:linear-gradient(270deg,#0b0f1a,#1a1f3c,#0b0f1a);
+background-size:600% 600%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* GLOW BLOBS */
+body::before, body::after{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.4;
+animation:float 8s infinite ease-in-out;
+}
+
+body::before{
+background:#ff6ec4;
+top:10%;
+left:10%;
+}
+
+body::after{
+background:#4facfe;
+bottom:10%;
+right:10%;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(40px);}
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:20px 60px;
+position:fixed;
+width:100%;
+top:0;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+z-index:10;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+text-shadow:0 0 15px #ff6ec4,0 0 25px #4facfe;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:70px;
+text-shadow:0 0 25px #ff6ec4,0 0 50px #4facfe;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+color:#ddd;
+}
+
+/* BUTTON */
+.hero button{
+margin-top:30px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff6ec4,#4facfe);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,110,196,0.5);
+transition:0.3s;
+}
+
+.hero button:hover{
+transform:scale(1.1);
+}
+
+/* SECTION */
+.section{
+padding:100px 20px;
+text-align:center;
+}
+
+.section h2{
+font-size:35px;
+text-shadow:0 0 20px #4facfe;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:15px;
+width:250px;
+cursor:pointer;
+transition:0.3s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(255,110,196,0.5);
+}
+
+/* MODAL */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.4s;
+}
+
+.modal.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.modal-box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+width:320px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,110,196,0.5);
+transform:scale(0.8);
+transition:0.4s;
+}
+
+.modal.active .modal-box{
+transform:scale(1);
+}
+
+.modal-box img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:12px;
+margin:15px 0;
+}
+
+/* CLOSE */
+.close{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:linear-gradient(45deg,#ff6ec4,#4facfe);
+color:white;
+cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:20px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">⚔️ THE WARRIOR</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<h1>THE WARRIOR</h1>
+<p>Strength • Discipline • Success</p>
+<button onclick="goLogin()">Start Journey ⚡</button>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+<h2>Features</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('focus')">
+<h3>⚡ Focus</h3>
+<p>Stay distraction free</p>
+</div>
+
+<div class="card" onclick="openModal('goal')">
+<h3>🎯 Goals</h3>
+<p>Track progress daily</p>
+</div>
+
+<div class="card" onclick="openModal('power')">
+<h3>🔥 Power</h3>
+<p>Become unstoppable</p>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+
+<h2 id="modalTitle"></h2>
+<img id="modalImg">
+<p id="modalText"></p>
+
+<button class="close" onclick="closeModal()">Close</button>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>© 2026 THE WARRIOR</p>
+</div>
+
+<script>
+
+/* LOGIN REDIRECT */
+function goLogin(){
+document.body.style.opacity="0";
+setTimeout(()=>{
+window.location.href="login.html";
+},500);
+}
+
+/* MODAL */
+function openModal(type){
+const modal=document.getElementById("modal");
+const title=document.getElementById("modalTitle");
+const text=document.getElementById("modalText");
+const img=document.getElementById("modalImg");
+
+if(type==="focus"){
+title.innerText="⚡ Focus Mode";
+text.innerText="Eliminate distractions and improve concentration.";
+img.src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe";
+}
+
+if(type==="goal"){
+title.innerText="🎯 Goal Tracking";
+text.innerText="Track your progress and achieve success.";
+img.src="https://images.unsplash.com/photo-1553729459-efe14ef6055d";
+}
+
+if(type==="power"){
+title.innerText="🔥 Power Mode";
+text.innerText="Build strength and confidence.";
+img.src="https://images.unsplash.com/photo-1546484959-fc38e1c2b6b2";
+}
+
+modal.classList.add("active");
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("active");
+}
+
+window.onclick=function(e){
+const modal=document.getElementById("modal");
+if(e.target===modal){
+modal.classList.remove("active");
+}
+}
+
+</script>
+
+</body>
+</html>

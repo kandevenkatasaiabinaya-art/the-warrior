@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Warrior Pro Dashboard FIXED</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins';
+}
+
+body{
+background:linear-gradient(270deg,#0b0f1a,#1a1f3c,#0b0f1a);
+color:white;
+transition:0.5s ease;
+}
+
+.light{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1,#84fab0,#8fd3f4);
+background-size:400% 400%;
+animation:rainbow 12s ease infinite;
+color:#111;
+}
+
+@keyframes rainbow{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.sidebar{
+position:fixed;
+width:220px;
+height:100%;
+padding:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+}
+
+.main{
+margin-left:240px;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:18px;
+margin-top:18px;
+border-radius:15px;
+backdrop-filter:blur(15px);
+}
+
+.light .card{
+background:rgba(255,255,255,0.75);
+}
+
+.btn{
+background:linear-gradient(45deg,#ff6ec4,#4facfe);
+border:none;
+padding:8px 14px;
+border-radius:20px;
+color:white;
+cursor:pointer;
+margin:3px;
+transition:0.3s;
+}
+
+.btn:hover{transform:scale(1.08);}
+
+input{
+width:100%;
+padding:8px;
+border-radius:8px;
+border:none;
+margin:5px 0;
+}
+
+li{
+background:rgba(255,255,255,0.1);
+margin:5px 0;
+padding:8px;
+border-radius:8px;
+display:flex;
+justify-content:space-between;
+}
+
+.done{
+text-decoration:line-through;
+opacity:0.5;
+}
+
+.flex{
+display:flex;
+align-items:center;
+gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>⚔️ Warrior</h2>
+
+<button class="btn" onclick="toggleMode()">🌙 / ☀️ Mode</button>
+
+<a href="categories.html"><button class="btn">📂 Categories</button></a>
+<a href="courses.html"><button class="btn">📘 Courses</button></a>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h3 id="name"></h3>
+<p id="email"></p>
+</div>
+
+<div class="card">
+<h3>⏱ Focus Timer</h3>
+<h1 id="time">25:00</h1>
+<button class="btn" onclick="start()">Start</button>
+<button class="btn" onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="card">
+<h3>🎯 Goal</h3>
+<input id="goal">
+<button class="btn" onclick="saveGoal()">Save</button>
+</div>
+
+<div class="card">
+<h3>📝 Tasks</h3>
+<input id="task">
+<button class="btn" onclick="addTask()">Add</button>
+<ul id="list"></ul>
+</div>
+
+<div class="card">
+<h3>⭐ Stats</h3>
+<p>Stars: <span id="stars"></span></p>
+<p>XP: <span id="xp"></span></p>
+<p>Sessions: <span id="sessions"></span></p>
+<p>Level: <span id="level"></span></p>
+<p>Progress: <span id="progress"></span>%</p>
+</div>
+
+<div class="card">
+<h3>📊 Chart</h3>
+<canvas id="chart"></canvas>
+</div>
+
+</div>
+
+<script>
+
+let t=1500;
+let timer;
+
+let stars=Number(localStorage.getItem("stars")||0);
+let xp=Number(localStorage.getItem("xp")||0);
+let sessions=Number(localStorage.getItem("sessions")||0);
+
+/* USER */
+document.getElementById("name").innerText =
+localStorage.getItem("user") || "Warrior";
+
+document.getElementById("email").innerText =
+localStorage.getItem("email") || "";
+
+/* THEME */
+if(localStorage.getItem("mode")==="light"){
+document.body.classList.add("light");
+}
+
+function toggleMode(){
+document.body.classList.toggle("light");
+localStorage.setItem("mode",
+document.body.classList.contains("light") ? "light" : "dark");
+}
+
+/* TIMER */
+function start(){
+clearInterval(timer);
+
+timer=setInterval(()=>{
+if(t<=0){
+clearInterval(timer);
+t=1500;
+
+stars++;
+xp+=10;
+sessions++;
+
+saveStats();
+updateStats();
+updateChart();
+
+alert("🔥 Session Completed!");
+return;
+}
+
+let m=Math.floor(t/60);
+let s=t%60;
+
+document.getElementById("time").innerText=
+`${m}:${s<10?'0'+s:s}`;
+
+t--;
+},1000);
+}
+
+function resetTimer(){
+clearInterval(timer);
+t=1500;
+document.getElementById("time").innerText="25:00";
+}
+
+/* GOAL */
+function saveGoal(){
+localStorage.setItem("goal",
+document.getElementById("goal").value);
+}
+
+document.getElementById("goal").value =
+localStorage.getItem("goal") || "";
+
+/* TASKS */
+function addTask(){
+let val=document.getElementById("task").value;
+if(!val) return;
+
+let li=document.createElement("li");
+
+li.innerHTML=`
+<span>${val}</span>
+<div>
+<button onclick="toggleTask(this)">✔</button>
+<button onclick="deleteTask(this)">❌</button>
+</div>
+`;
+
+document.getElementById("list").appendChild(li);
+saveTasks();
+updateProgress();
+}
+
+function toggleTask(btn){
+btn.parentElement.parentElement.classList.toggle("done");
+saveTasks();
+updateProgress();
+}
+
+function deleteTask(btn){
+btn.parentElement.parentElement.remove();
+saveTasks();
+updateProgress();
+}
+
+function saveTasks(){
+localStorage.setItem("tasks",
+document.getElementById("list").innerHTML);
+}
+
+function loadTasks(){
+document.getElementById("list").innerHTML =
+localStorage.getItem("tasks") || "";
+}
+
+/* PROGRESS */
+function updateProgress(){
+let total=document.querySelectorAll("#list li").length;
+let done=document.querySelectorAll(".done").length;
+
+let percent = total === 0 ? 0 : Math.round((done/total)*100);
+document.getElementById("progress").innerText = percent;
+}
+
+/* STATS */
+function saveStats(){
+localStorage.setItem("stars",stars);
+localStorage.setItem("xp",xp);
+localStorage.setItem("sessions",sessions);
+}
+
+function updateStats(){
+document.getElementById("stars").innerText=stars;
+document.getElementById("xp").innerText=xp;
+document.getElementById("sessions").innerText=sessions;
+document.getElementById("level").innerText=Math.floor(xp/50)+1;
+}
+
+/* CHART */
+let chart=new Chart(document.getElementById("chart"),{
+type:'bar',
+data:{
+labels:['Mon','Tue','Wed','Thu','Fri'],
+datasets:[{
+label:'Sessions',
+data:[1,2,3,2,4]
+}]
+}
+});
+
+function updateChart(){
+chart.data.datasets[0].data.push(sessions);
+chart.update();
+}
+
+/* INIT */
+loadTasks();
+updateStats();
+updateProgress();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Neon Kids Learning Zone</title>
+
+<style>
+
+/* GLOBAL FIX */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html, body{
+height:100%;
+overflow-x:hidden;
+background:#0a0f1c;
+font-family:'Poppins',sans-serif;
+color:#e0f7fa;
+text-align:center;
+}
+
+/* HEADER */
+h1{
+margin-top:20px;
+color:#00e5ff;
+text-shadow:0 0 8px #00e5ff;
+}
+
+/* CARD */
+.card{
+width:90%;
+max-width:700px;
+margin:20px auto;
+padding:20px;
+border-radius:20px;
+background:#111827;
+box-shadow:0 0 10px rgba(0,229,255,0.2);
+}
+
+/* OPTIONS */
+.option{
+display:block;
+margin:10px;
+padding:12px;
+border-radius:10px;
+background:#1f2937;
+cursor:pointer;
+transition:0.3s;
+}
+.option:hover{
+background:#00e5ff;
+color:#000;
+}
+
+/* BUTTON */
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#00e5ff;
+color:#000;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #00e5ff;
+}
+
+/* INPUT */
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+margin:10px;
+background:#1f2937;
+color:#fff;
+}
+
+/* GAME */
+.game-box{display:none;}
+
+/* CANVAS */
+canvas{
+background:#000;
+border-radius:10px;
+box-shadow:0 0 8px #00e5ff;
+max-width:100%;
+}
+
+/* TEXT */
+.fun{color:#00e5ff;}
+.tip{margin:8px;color:#b2ebf2;}
+
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Kids Learning Zone ⚡</h1>
+
+<!-- INTRO -->
+<div class="card">
+<h2>👋 Welcome</h2>
+<p>Learn + Play + Enjoy 😄</p>
+<p class="fun">Complete quiz to unlock games!</p>
+</div>
+
+<!-- QUIZ -->
+<div class="card">
+<h2>🧠 Quiz (Level <span id="lvl">1</span>)</h2>
+<h3 id="q"></h3>
+<div id="opts"></div>
+<button onclick="next()">Next</button>
+<button onclick="finish()">Finish</button>
+<h3 id="score"></h3>
+</div>
+
+<!-- GAMES -->
+<div class="card">
+<h2>🎮 Fun Games</h2>
+<p id="msg">🔒 Locked</p>
+
+<button onclick="show('draw')">Draw</button>
+<button onclick="show('spell')">Spell</button>
+<button onclick="show('color')">Color</button>
+<button onclick="show('count')">Count</button>
+
+<!-- DRAW -->
+<div id="draw" class="game-box">
+<p>🎨 Draw freely</p>
+
+<div>
+<button onclick="setColor('#00e5ff')">💙</button>
+<button onclick="setColor('#ff5252')">❤️</button>
+<button onclick="setColor('#69f0ae')">💚</button>
+<button onclick="setColor('#ffd740')">💛</button>
+<button onclick="setColor('#ffffff')">🤍</button>
+</div>
+
+<canvas id="can" width="300" height="200"></canvas>
+<br>
+<button onclick="clearCanvas()">🧽 Clear</button>
+</div>
+
+<!-- SPELL -->
+<div id="spell" class="game-box">
+<p id="spq"></p>
+<input id="sp">
+<button onclick="checkSpell()">OK</button>
+<p id="spr"></p>
+</div>
+
+<!-- COLOR -->
+<div id="color" class="game-box">
+<p id="cq"></p>
+<input id="c">
+<button onclick="checkColor()">OK</button>
+<p id="cr"></p>
+</div>
+
+<!-- COUNT -->
+<div id="count" class="game-box">
+<p id="nq"></p>
+<input id="n">
+<button onclick="checkCount()">OK</button>
+<p id="nr"></p>
+</div>
+
+</div>
+
+<!-- FUN FACT -->
+<div class="card">
+<h2>🤓 Fun Facts</h2>
+<p id="fact"></p>
+<button onclick="newFact()">Next Fact</button>
+</div>
+
+<!-- STUDY TIPS -->
+<div class="card">
+<h2>📚 Study Tips</h2>
+<p class="tip">✔ Study 20–30 mins daily 📖</p>
+<p class="tip">✔ Take breaks 🧘</p>
+<p class="tip">✔ Practice with games 🎮</p>
+<p class="tip">✔ Ask doubts ❓</p>
+<p class="tip">✔ Stay confident 😊</p>
+</div>
+
+<script>
+
+/* LEVELS */
+let level=1;
+
+let qs1=[
+{q:"2+2?",a:["4","5"],c:"4"},
+{q:"Sky color?",a:["Blue","Red"],c:"Blue"},
+{q:"Dog sound?",a:["Bark","Meow"],c:"Bark"},
+{q:"3+3?",a:["6","7"],c:"6"},
+{q:"Sun is?",a:["Star","Planet"],c:"Star"}
+];
+
+let qs2=[
+{q:"5+5?",a:["10","11"],c:"10"},
+{q:"Water formula?",a:["H2O","CO2"],c:"H2O"},
+{q:"Bird can?",a:["Fly","Swim"],c:"Fly"},
+{q:"Fire color?",a:["Red","Green"],c:"Red"},
+{q:"Earth shape?",a:["Round","Flat"],c:"Round"}
+];
+
+let qs=qs1;
+let i=0,s=0,unlock=false;
+
+/* LOAD */
+function load(){
+document.getElementById("q").innerHTML=qs[i].q;
+
+let html="";
+qs[i].a.forEach(o=>{
+html+=`<label class="option">
+<input type="radio" name="o" value="${o}">${o}</label>`;
+});
+document.getElementById("opts").innerHTML=html;
+}
+
+/* NEXT */
+function next(){
+let sel=document.querySelector('input[name="o"]:checked');
+if(sel && sel.value===qs[i].c) s++;
+i++;
+if(i<qs.length) load();
+}
+
+/* FINISH */
+function finish(){
+document.getElementById("score").innerHTML="Score: "+s;
+
+if(level===1 && s>=3){
+level=2;
+qs=qs2;
+i=0; s=0;
+document.getElementById("lvl").innerHTML=2;
+alert("✨ Level 2 Unlocked!");
+load();
+return;
+}
+
+if(level===2 && s>=3){
+unlock=true;
+document.getElementById("msg").innerHTML="🎉 Games Unlocked!";
+}
+}
+
+/* SHOW */
+function show(id){
+if(!unlock){alert("Finish quiz first!");return;}
+
+document.querySelectorAll('.game-box').forEach(g=>g.style.display="none");
+document.getElementById(id).style.display="block";
+
+if(id==="spell"){
+words=["aplpe","bnana","tabel"];
+correct=["apple","banana","table"];
+idx=Math.floor(Math.random()*3);
+document.getElementById("spq").innerHTML="Fix: "+words[idx];
+}
+
+if(id==="color"){
+colors=["red","blue","green","yellow"];
+col=colors[Math.floor(Math.random()*4)];
+document.getElementById("cq").innerHTML="Type: "+col;
+}
+
+if(id==="count"){
+num=Math.floor(Math.random()*10)+1;
+document.getElementById("nq").innerHTML="Count: "+num;
+}
+}
+
+/* CHECK */
+function checkSpell(){
+let u=document.getElementById("sp").value.toLowerCase();
+document.getElementById("spr").innerHTML=(u==correct[idx])?"🎉":"😢 "+correct[idx];
+}
+
+function checkColor(){
+let u=document.getElementById("c").value.toLowerCase();
+document.getElementById("cr").innerHTML=(u==col)?"🎉":"😄 Correct!";
+}
+
+function checkCount(){
+let u=document.getElementById("n").value;
+document.getElementById("nr").innerHTML=(u==num)?"🎉":"😢 "+num;
+}
+
+/* DRAW */
+let c=document.getElementById("can");
+let ctx=c.getContext("2d");
+let currentColor="#00e5ff";
+
+c.onmousemove=e=>{
+if(e.buttons===1){
+ctx.fillStyle=currentColor;
+ctx.fillRect(e.offsetX,e.offsetY,4,4);
+}
+};
+
+function setColor(color){
+currentColor=color;
+}
+
+function clearCanvas(){
+ctx.clearRect(0,0,c.width,c.height);
+}
+
+/* FACTS */
+let facts=[
+"🐘 Elephants never forget!",
+"🌈 Rainbow has 7 colors!",
+"🐧 Penguins swim fast!",
+"🦁 Lion is king!",
+"🐙 Octopus has 3 hearts!",
+"🐝 Bees make honey!",
+"🦋 Butterflies colorful!",
+"🐬 Dolphins smart!",
+"🐢 Turtles live long!",
+"🌍 Earth is round!"
+];
+
+function newFact(){
+let r=Math.floor(Math.random()*facts.length);
+document.getElementById("fact").innerHTML=facts[r];
+}
+
+/* INIT */
+load();
+newFact();
+
+</script>
+
+</body>
+</html>

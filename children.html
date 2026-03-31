@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kids Learning World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+background:#0a0a0f;
+color:#eaeaea;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+header{
+text-align:center;
+padding:50px;
+background:#111;
+font-size:34px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header p{
+font-size:15px;
+opacity:0.7;
+margin-top:10px;
+}
+
+/* ===== NAV ===== */
+nav{
+text-align:center;
+padding:30px;
+}
+
+nav button{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00ffd5,#00aaff);
+color:black;
+cursor:pointer;
+font-weight:600;
+}
+
+nav button:hover{
+box-shadow:0 0 20px #00ffd5;
+}
+
+/* ===== SECTION ===== */
+.section{
+width:90%;
+max-width:1100px;
+margin:60px auto;
+}
+
+/* ===== IMAGE ===== */
+.full-img{
+width:260px;
+height:260px;
+display:block;
+margin:20px auto;
+border-radius:50%;
+box-shadow:0 0 25px rgba(0,255,213,0.4);
+}
+
+/* ===== CONTENT ===== */
+.content{
+padding:35px;
+background:#12121a;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.05);
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+margin-top:20px;
+}
+
+.content:hover{
+transform:translateY(-5px);
+}
+
+/* ===== TEXT ===== */
+h2{
+color:#00ffd5;
+text-align:center;
+margin-bottom:15px;
+}
+
+p{
+text-align:center;
+line-height:1.7;
+}
+
+/* ===== EXTRA CARDS ===== */
+.grid{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:30px;
+}
+
+.box{
+background:#12121a;
+padding:20px;
+border-radius:15px;
+width:250px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.3s;
+}
+
+.box:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px rgba(0,255,213,0.2);
+}
+
+.box h3{
+color:#00ffd5;
+}
+
+/* ===== BUTTON ===== */
+.main-btn{
+display:block;
+margin:50px auto;
+padding:15px 40px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00ffd5,#00aaff);
+color:black;
+cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:auto;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+⚔ Kids Learning Zone 🚀  
+<p>Discipline • Fun • Growth</p>
+</header>
+
+<nav>
+<button onclick="goQuiz()">Start Learning 🎯</button>
+</nav>
+
+<!-- SECTION 1 -->
+<div class="section">
+<img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png" class="full-img">
+<div class="content">
+<h2>🌟 Learning is Power</h2>
+<p>Strong basics build a strong future. Learn daily and grow smarter.</p>
+</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" class="full-img">
+<div class="content">
+<h2>🚀 Smart Habits</h2>
+<p>Study daily • Focus • Revise • Ask questions</p>
+</div>
+</div>
+
+<!-- NEW SECTION -->
+<div class="section">
+<div class="content">
+<h2>🎯 Daily Mini Tasks</h2>
+
+<div class="grid">
+
+<div class="box">
+<h3>📖 Read</h3>
+<p>Read 10 mins daily</p>
+</div>
+
+<div class="box">
+<h3>✍ Write</h3>
+<p>Write what you learned</p>
+</div>
+
+<div class="box">
+<h3>🧠 Think</h3>
+<p>Ask 1 question daily</p>
+</div>
+
+<div class="box">
+<h3>🎮 Play</h3>
+<p>Learn with games</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- NEW SECTION -->
+<div class="section">
+<div class="content">
+<h2>🏆 Success Tips</h2>
+<p>
+✔ Be consistent<br>
+✔ Stay curious<br>
+✔ Practice daily<br>
+✔ Never give up
+</p>
+</div>
+</div>
+
+<button class="main-btn" onclick="goQuiz()">Start Quiz ➡️</button>
+
+<footer>
+<p>© 2026 THE WARRIOR</p>
+</footer>
+
+<script>
+function goQuiz(){
+window.location.href="quiz.html";
+}
+</script>
+
+</body>
+</html>

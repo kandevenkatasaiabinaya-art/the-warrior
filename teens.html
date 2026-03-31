@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teenagers Zone</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+body{
+background:#050816;
+color:#fff;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:40px 20px;
+}
+
+.header h1{
+color:#00e5ff;
+text-shadow:0 0 15px #00e5ff;
+}
+
+.header p{
+color:#aaa;
+margin-top:10px;
+}
+
+/* GRID */
+.container{
+width:80%;
+max-width:900px;
+margin:30px auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+/* CARD */
+.card{
+padding:20px;
+border-radius:25px;
+background:#08122e;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px rgba(0,229,255,0.2);
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #00e5ff;
+}
+
+/* SECTION */
+.section{
+width:80%;
+max-width:900px;
+margin:40px auto;
+padding:25px;
+border-radius:20px;
+background:#0b1225;
+box-shadow:0 0 20px rgba(0,229,255,0.15);
+}
+
+.section h2{
+color:#00e5ff;
+margin-bottom:15px;
+}
+
+.section p{
+color:#cfefff;
+line-height:1.6;
+}
+
+/* TIPS */
+.tips p{
+margin:8px 0;
+color:#b2ebf2;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+background:#000;
+box-shadow:0 0 15px #00e5ff;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#08122e;
+padding:25px;
+border-radius:20px;
+width:350px;
+box-shadow:0 0 30px #00e5ff;
+}
+
+.modal-content h2{
+color:#00e5ff;
+}
+
+.close{
+float:right;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+<h1>🚀 Teenagers Growth Zone</h1>
+<p>Discipline • Focus • Success Mindset</p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+<div class="card" onclick="openModal('mind')">🧠 Growth Mindset</div>
+<div class="card" onclick="openModal('focus')">🎯 Deep Focus</div>
+
+<div class="card" onclick="openModal('digital')">📱 Digital Control</div>
+<div class="card" onclick="openModal('habit')">📅 Daily Habits</div>
+
+<div class="card" onclick="openModal('career')">💼 Career Clarity</div>
+<div class="card" onclick="openModal('conf')">🔥 Confidence Boost</div>
+
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+<h2>🌟 Daily Success Tips</h2>
+<div class="tips">
+<p>✔ Wake up early ⏰</p>
+<p>✔ Avoid distractions 📵</p>
+<p>✔ Exercise daily 💪</p>
+<p>✔ Learn something new 📚</p>
+<p>✔ Stay positive 😊</p>
+</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+<h2>📚 Study Tips</h2>
+<p>
+Study in short focused sessions. Avoid multitasking and revise regularly.
+Use active recall and practice more questions instead of just reading.
+</p>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+<h2>💪 Health & Lifestyle</h2>
+<p>
+Good health is the base of success. Sleep 7–8 hours, eat healthy food,
+and exercise daily to stay energetic and focused.
+</p>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+<h2>🎯 Motivation</h2>
+<p>
+Success doesn't come overnight. Stay consistent, work hard, and believe in yourself.
+Every small step matters.
+</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>⚔️ THE WARRIOR | Build Your Future 💪</p>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="title"></h2>
+<div id="data"></div>
+</div>
+</div>
+
+<script>
+
+function openModal(type){
+let title=document.getElementById("title");
+let data=document.getElementById("data");
+
+if(type==="mind"){
+title.innerText="Growth Mindset";
+data.innerHTML=`<ul>
+<li>Believe in improvement</li>
+<li>Learn from mistakes</li>
+<li>Stay consistent</li>
+<li>Never give up</li>
+</ul>`;
+}
+
+if(type==="focus"){
+title.innerText="Deep Focus";
+data.innerHTML=`<ul>
+<li>25 min study method</li>
+<li>No phone distractions</li>
+<li>Clean desk</li>
+<li>Short breaks</li>
+</ul>`;
+}
+
+if(type==="digital"){
+title.innerText="Digital Control";
+data.innerHTML=`<ul>
+<li>Limit social media</li>
+<li>No late scrolling</li>
+<li>Use phone wisely</li>
+<li>Focus on goals</li>
+</ul>`;
+}
+
+if(type==="habit"){
+title.innerText="Daily Habits";
+data.innerHTML=`<ul>
+<li>Wake early</li>
+<li>Plan day</li>
+<li>Exercise</li>
+<li>Read books</li>
+</ul>`;
+}
+
+if(type==="career"){
+title.innerText="Career Clarity";
+data.innerHTML=`<ul>
+<li>Explore fields</li>
+<li>Learn skills</li>
+<li>Ask mentors</li>
+<li>Start early</li>
+</ul>`;
+}
+
+if(type==="conf"){
+title.innerText="Confidence Boost";
+data.innerHTML=`<ul>
+<li>Believe yourself</li>
+<li>Speak clearly</li>
+<li>Face fear</li>
+<li>Celebrate wins</li>
+</ul>`;
+}
+
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

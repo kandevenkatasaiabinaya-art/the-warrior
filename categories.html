@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Path | THE WARRIOR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0a0a0f;
+color:#eaeaea;
+min-height:100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:20px 60px;
+background:#111;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#00ffd5;
+}
+
+.navbar a{
+color:#aaa;
+text-decoration:none;
+margin-left:20px;
+}
+
+.navbar a:hover{
+color:#00ffd5;
+}
+
+/* ===== HEADER ===== */
+.header{
+text-align:center;
+margin-top:50px;
+}
+
+.header h1{
+font-size:42px;
+color:#00ffd5;
+text-shadow:0 0 10px #00ffd5;
+}
+
+.header p{
+margin-top:10px;
+opacity:0.7;
+}
+
+/* ===== CARDS ===== */
+.container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin:60px 20px;
+}
+
+.card{
+width:250px;
+padding:25px;
+background:#12121a;
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 40px rgba(0,255,213,0.2);
+}
+
+.icon{
+font-size:40px;
+}
+
+.card h2{
+color:#00ffd5;
+margin-top:10px;
+}
+
+.card p{
+margin-top:10px;
+opacity:0.7;
+}
+
+.card button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#00ffd5;
+color:black;
+cursor:pointer;
+font-weight:600;
+}
+
+.card button:hover{
+background:#00aaff;
+}
+
+/* ===== STATS ===== */
+.stats{
+display:flex;
+justify-content:center;
+gap:60px;
+margin:60px 0;
+text-align:center;
+}
+
+.stat h3{
+color:#00ffd5;
+font-size:30px;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">⚔ THE WARRIOR</div>
+<div>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+<h1>Choose Your Path 🚀</h1>
+<p>Discipline • Focus • Growth — Build your ultimate life system</p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+<div class="card">
+<div class="icon">🧒</div>
+<h2>Kids</h2>
+<p>Fun learning & discipline foundation</p>
+<button onclick="location.href='children.html'">Start Journey</button>
+</div>
+
+<div class="card">
+<div class="icon">🧑</div>
+<h2>Teenagers</h2>
+<p>Focus & productivity growth</p>
+<button onclick="location.href='teens.html'">Start Journey</button>
+</div>
+
+<div class="card">
+<div class="icon">🎓</div>
+<h2>Graduates</h2>
+<p>Career & success</p>
+<button onclick="location.href='gradutaes.html'">Start Journey</button>
+</div>
+
+<div class="card">
+<div class="icon">👨‍👩‍👧</div>
+<h2>Parents</h2>
+<p>Guide next generation</p>
+<button onclick="location.href='parent.html'">Start Journey</button>
+</div>
+
+</div>
+
+<!-- STATS -->
+<div class="stats">
+<div class="stat">
+<h3>10K+</h3>
+<p>Users</p>
+</div>
+
+<div class="stat">
+<h3>500+</h3>
+<p>Tasks</p>
+</div>
+
+<div class="stat">
+<h3>95%</h3>
+<p>Success</p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>© 2026 THE WARRIOR</p>
+</div>
+
+</body>
+</html>

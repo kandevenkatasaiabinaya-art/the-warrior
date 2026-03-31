@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Warrior Signup</title>
+
+<!-- FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* 🌌 BACKGROUND */
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+
+background:linear-gradient(270deg,#0b0f1a,#1a1f3c,#0b0f1a);
+background-size:600% 600%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ✨ GLOW BLOBS */
+body::before, body::after{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.4;
+animation:float 8s infinite ease-in-out;
+}
+
+body::before{
+background:#ff6ec4;
+top:10%;
+left:10%;
+}
+
+body::after{
+background:#4facfe;
+bottom:10%;
+right:10%;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(40px);}
+}
+
+/* 🧊 BOX */
+.box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:25px;
+width:330px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* LOGO */
+.logo{
+width:85px;
+border-radius:50%;
+margin-bottom:10px;
+box-shadow:0 0 20px #ff6ec4,0 0 30px #4facfe;
+transition:0.3s;
+}
+
+.logo:hover{
+transform:scale(1.1);
+}
+
+/* TITLE */
+h2{
+margin-bottom:15px;
+text-shadow:
+0 0 10px #ff6ec4,
+0 0 20px #4facfe;
+}
+
+/* INPUT */
+.input-group{
+position:relative;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+outline:none;
+background:rgba(255,255,255,0.1);
+color:white;
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+input::placeholder{
+color:#ccc;
+}
+
+input:focus{
+border:1px solid #4facfe;
+box-shadow:0 0 10px #4facfe;
+}
+
+/* PASSWORD TOGGLE */
+.toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff6ec4,#4facfe);
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+box-shadow:0 0 20px rgba(255,110,196,0.5);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 40px rgba(79,172,254,0.7);
+}
+
+/* LINKS */
+.links{
+margin-top:10px;
+font-size:13px;
+}
+
+.links a{
+color:#4facfe;
+text-decoration:none;
+}
+
+/* ERROR */
+.error{
+color:#ff6b6b;
+font-size:12px;
+display:none;
+text-align:left;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<img src="logo.jpeg" class="logo">
+
+<h2>⚔️ Warrior Signup</h2>
+
+<div class="input-group">
+<input type="text" id="user" placeholder="Username">
+<div class="error" id="userErr">Enter username</div>
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email">
+<div class="error" id="emailErr">Enter valid email</div>
+</div>
+
+<div class="input-group">
+<input type="password" id="pass" placeholder="Password">
+<span class="toggle" onclick="togglePass()">👁️</span>
+<div class="error" id="passErr">Min 6 characters</div>
+</div>
+
+<button onclick="signup()">Create Account</button>
+
+<div class="links">
+<p>Already have account? <a href="login.html">Login</a></p>
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD TOGGLE */
+function togglePass(){
+let p=document.getElementById("pass");
+p.type = p.type==="password"?"text":"password";
+}
+
+/* SIGNUP */
+function signup(){
+
+let user=document.getElementById("user").value;
+let email=document.getElementById("email").value;
+let pass=document.getElementById("pass").value;
+
+let valid=true;
+
+/* VALIDATION */
+if(user===""){
+document.getElementById("userErr").style.display="block";
+valid=false;
+}else document.getElementById("userErr").style.display="none";
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+if(!email.match(emailPattern)){
+document.getElementById("emailErr").style.display="block";
+valid=false;
+}else document.getElementById("emailErr").style.display="none";
+
+if(pass.length<6){
+document.getElementById("passErr").style.display="block";
+valid=false;
+}else document.getElementById("passErr").style.display="none";
+
+if(!valid) return;
+
+/* SAVE */
+localStorage.setItem("user",user);
+localStorage.setItem("email",email);
+localStorage.setItem("pass",pass);
+
+alert("Account Created ✅");
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

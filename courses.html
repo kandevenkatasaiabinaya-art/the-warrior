@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Full Separate Notes Hub</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#050816;
+color:white;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:20px;
+color:#00e5ff;
+text-shadow:0 0 10px #00e5ff;
+}
+
+/* NAV */
+.nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:10px;
+}
+
+.nav button{
+padding:10px 15px;
+border:none;
+border-radius:20px;
+background:#0b1b3a;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.nav button:hover{
+background:#00e5ff;
+color:black;
+transform:scale(1.1);
+}
+
+/* SECTION */
+.section{
+display:none;
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.active{display:block;}
+
+/* NOTE CARD */
+.note-card{
+background:#0b1b3a;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 0 12px #00e5ff33;
+}
+
+/* TITLE */
+.title{
+color:#00e5ff;
+font-size:18px;
+margin-bottom:10px;
+}
+
+/* CONTENT */
+.content{
+font-size:14px;
+line-height:1.8;
+color:#cfefff;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="header">📚 FULL DETAILED NOTES HUB</h1>
+
+<!-- NAV -->
+<div class="nav">
+<button onclick="show('math')">Math</button>
+<button onclick="show('science')">Science</button>
+<button onclick="show('coding')">Coding</button>
+<button onclick="show('english')">English</button>
+</div>
+
+<!-- ================= MATH ================= -->
+<div id="math" class="section active">
+
+<div class="note-card">
+<div class="title">📌 Linear Equations</div>
+<div class="content">
+A linear equation is an equation in which the highest power of variable is 1.
+
+<br><br><b>General Form:</b> ax + b = 0
+
+<br><br><b>Concept:</b>
+It represents a straight line when plotted on graph.
+
+<br><br><b>Steps to solve:</b>
+1. Move constant to right side  
+2. Divide coefficient  
+3. Get value of variable  
+
+<br><br><b>Example:</b>
+2x + 4 = 0  
+2x = -4  
+x = -2  
+
+<br><br><b>Real Life Uses:</b>
+- Budget calculation  
+- Distance problems  
+- Time-speed problems  
+</div>
+</div>
+
+<div class="note-card">
+<div class="title">📌 Quadratic Equations</div>
+<div class="content">
+Equation of form: ax² + bx + c = 0
+
+<br><br><b>Formula:</b>
+x = (-b ± √(b² - 4ac)) / 2a
+
+<br><br><b>Nature of roots:</b>
+- If discriminant > 0 → 2 real roots  
+- If = 0 → equal roots  
+- If < 0 → imaginary roots  
+
+<br><br><b>Example:</b>
+x² - 5x + 6 = 0  
+(x - 2)(x - 3) = 0  
+x = 2, 3  
+
+<br><br><b>Applications:</b>
+- Physics motion  
+- Engineering  
+- Projectile path  
+</div>
+</div>
+
+</div>
+
+<!-- ================= SCIENCE ================= -->
+<div id="science" class="section">
+
+<div class="note-card">
+<div class="title">🔬 Motion</div>
+<div class="content">
+Motion is the change in position of an object with respect to time.
+
+<br><br><b>Formula:</b>
+Speed = Distance / Time
+
+<br><br><b>Types of motion:</b>
+- Linear motion  
+- Circular motion  
+- Periodic motion  
+
+<br><br><b>Example:</b>
+Car moving on road, fan rotating
+
+<br><br><b>Key point:</b>
+Velocity includes direction, speed does not.
+</div>
+</div>
+
+<div class="note-card">
+<div class="title">🔬 Force</div>
+<div class="content">
+Force is a push or pull acting on an object.
+
+<br><br><b>Formula:</b>
+F = m × a
+
+<br><br><b>Effects of force:</b>
+- Change shape  
+- Change speed  
+- Change direction  
+
+<br><br><b>Example:</b>
+Pushing a box, kicking a ball
+</div>
+</div>
+
+</div>
+
+<!-- ================= CODING ================= -->
+<div id="coding" class="section">
+
+<div class="note-card">
+<div class="title">💻 HTML Basics</div>
+<div class="content">
+HTML stands for Hyper Text Markup Language.
+
+<br><br><b>Important tags:</b>
+- &lt;h1&gt; → Heading  
+- &lt;p&gt; → Paragraph  
+- &lt;div&gt; → Container  
+
+<br><br><b>Structure:</b>
+HTML creates structure of webpage.
+
+<br><br><b>Example:</b>
+&lt;h1&gt;Hello&lt;/h1&gt;
+</div>
+</div>
+
+<div class="note-card">
+<div class="title">💻 Forms</div>
+<div class="content">
+Forms are used to collect user input.
+
+<br><br><b>Input types:</b>
+- text  
+- password  
+- email  
+
+<br><br><b>Example:</b>
+Login page, registration page
+</div>
+</div>
+
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="english" class="section">
+
+<div class="note-card">
+<div class="title">✍ Tenses</div>
+<div class="content">
+Tenses show time of action.
+
+<br><br><b>Types:</b>
+- Present → I eat  
+- Past → I ate  
+- Future → I will eat  
+
+<br><br><b>Use:</b>
+To express time in sentences.
+</div>
+</div>
+
+<div class="note-card">
+<div class="title">✍ Parts of Speech</div>
+<div class="content">
+English words are divided into categories:
+
+<br><br><b>Types:</b>
+- Noun  
+- Verb  
+- Adjective  
+- Adverb  
+
+<br><br><b>Example:</b>
+Ram (noun) runs (verb) fast (adverb)
+</div>
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
